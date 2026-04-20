@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Prioritising System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Dashboard for prioritizing patients based on severity.">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>MediTriage</h1>
+            <p>Smart Patient Prioritization</p>
+        </header>
+
+        <main class="content">
+            <section class="admission-panel glass-panel">
+                <h2>Admit Patient</h2>
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label for="name">Patient Name</label>
+                        <input type="text" id="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" required placeholder="45">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="symptoms">Symptoms</label>
+                        <textarea id="symptoms" rows="3" required placeholder="Describe symptoms..."></textarea>
+                    </div>
+
+                    <div class="vitals-group">
+                        <div class="form-group">
+                            <label for="heart_rate">Heart Rate (bpm)</label>
+                            <input type="number" id="heart_rate" required placeholder="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="oxygen_level">O2 Level (%)</label>
+                            <input type="number" id="oxygen_level" required placeholder="98">
+                        </div>
+                    </div>
+
+                    <div class="vitals-group">
+                        <div class="form-group">
+                            <label for="blood_pressure_sys">BP Systolic</label>
+                            <input type="number" id="blood_pressure_sys" required placeholder="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="blood_pressure_dia">BP Diastolic</label>
+                            <input type="number" id="blood_pressure_dia" required placeholder="80">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Patient</button>
+                </form>
+            </section>
+
+            <section class="queue-panel glass-panel">
+                <div class="queue-header">
+                    <h2>Active Queue</h2>
+                    <div class="legend">
+                        <span class="legend-item"><span class="dot red"></span> High</span>
+                        <span class="legend-item"><span class="dot orange"></span> Medium</span>
+                        <span class="legend-item"><span class="dot green"></span> Low</span>
+                    </div>
+                </div>
+                <div class="queue-list" id="queueList">
+                    <!-- Patient Cards will be injected here via app.js -->
+                    <div class="empty-state">Connecting to Backend...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
